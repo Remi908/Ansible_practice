@@ -1,0 +1,13 @@
+---
+- name: Verify SQL Server after the prechecks
+  hosts: "{{ requested_servers }}"
+  gather_facts: false
+
+  tasks:
+    - name: Check that SQL Server is active
+      ansible.builtin.command:
+        argv:
+          - systemctl
+          - is-active
+          - "{{ db_service | default('mssql-server') }}"
+      changed_when: false

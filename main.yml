@@ -1,0 +1,6 @@
+---
+- name: Run the prechecks
+  ansible.builtin.import_playbook: 01_prechecks.yml
+
+- name: Verify the database service
+  ansible.builtin.import_playbook: 02_verify_service.yml

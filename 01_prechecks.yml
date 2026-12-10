@@ -1,0 +1,16 @@
+---
+- name: Check the database servers
+  hosts: "{{ requested_servers }}"
+  gather_facts: false
+
+  tasks:
+    - name: Verify Ansible can connect
+      ansible.builtin.ping:
+
+    - name: Check the backup directory filesystem
+      ansible.builtin.command:
+        argv:
+          - df
+          - -Pk
+          - "{{ backup_directory | default('/var/opt/mssql/backup') }}"
+      changed_when: false
